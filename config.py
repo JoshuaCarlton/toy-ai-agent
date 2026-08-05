@@ -2,7 +2,7 @@ MAX_CHARS = 10000
 system_prompt = """
 You are a helpful AI coding agent.
 
-When a user asks a question or makes a request, make a function call plan. You may call multiple functions in one message. You can perform the following operations:
+When a user asks a question or makes a request, make a function call plan. please fulfil the user request in the first response if possible. You can perform the following operations:
 
 - List files and directories
 - Read file contents

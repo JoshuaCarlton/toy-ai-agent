@@ -1,11 +1,10 @@
 import argparse
-import json
 import os
 
 from dotenv import load_dotenv  # pyright: ignore[reportMissingImports]
 from openai import OpenAI  # pyright: ignore[reportMissingImports]
 
-from call_function import available_functions
+from call_function import available_functions, call_function
 from config import system_prompt
 
 
@@ -34,14 +33,18 @@ def main():
     if response.usage == None:
         raise RuntimeError("no usage found")
     if args.verbose == True:
-        print("User prompt: " + messages[0]["content"])
+        print("User prompt: " + messages[1]["content"])
         print("Prompt tokens: " + str(response.usage.prompt_tokens))
         print("Response tokens: " + str(response.usage.completion_tokens))
     message = response.choices[0].message
     if message.tool_calls:
         for tool_call in message.tool_calls:
-            function_args = json.loads(tool_call.function.arguments or "{}")
-            print(f"Calling function: {tool_call.function.name}({function_args})")
+            result = call_function(tool_call, args.verbose)
+            if not "content" in result:  # pyright: ignore[reportUndefinedVariable]
+                raise Exception("no content")  # noqa: TRY002
+            if args.verbose == True:
+                print(f"-> {result['content']}")
+
     else:
         print(response.choices[0].message.content)
 
