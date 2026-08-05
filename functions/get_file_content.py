@@ -20,3 +20,22 @@ def get_file_content(working_directory: str, file_path: str) -> str:
             return content
     except Exception as e:  # noqa: BLE001
         return f"Error: {e}"
+
+
+
+schema_get_files_content = {
+    "type": "function",
+    "function": {
+        "name": "get_file_content",
+        "description": "reads the content of a specified file relative to the working directory and returns that content.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "file path to the desired file, relative to the working directory.",
+                },
+            },
+        },
+    },
+}

@@ -30,3 +30,25 @@ def run_python_file(
         return message
     except Exception as e:  # noqa: BLE001
         return f"Error: executing Python file: {e}"
+
+
+schema_run_python_file = {
+    "type": "function",
+    "function": {
+        "name": "run_python_file",
+        "description": "runs a python file in specified directory relative to the working directory, returning return code if not 0, along with stderr, and stdout",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "Directory path to the desired python file to be run, relative to the working directory",
+                },
+                "args": {
+                    "type": "list[str] | None",
+                    "description": "optional list of strings representing the arguments to be passed into the file to be run",
+                },
+            },
+        },
+    },
+}

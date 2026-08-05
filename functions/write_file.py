@@ -18,3 +18,25 @@ def write_file(working_directory: str, file_path: str, content: str) -> str:
 
     except Exception as e:  # noqa: BLE001
         return f"Error: {e}"
+
+
+schema_write_file = {
+    "type": "function",
+    "function": {
+        "name": "write_file",
+        "description": "overwrites a text file in specified directory relative to the working directory with the specified content. can create new files or directorys if specified file path does not yet exist",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "Directory path of desired file to write content to, relative to the working directory.",
+                },
+                "content": {
+                    "type": "string",
+                    "description": "content to be written into specified file from file_path",
+                },
+            },
+        },
+    },
+}
