@@ -43,12 +43,11 @@ def main():
         if message.tool_calls:
             for tool_call in message.tool_calls:
                 result = call_function(tool_call, args.verbose)
+                messages.append(result)
                 if not "content" in result:  # pyright: ignore[reportUndefinedVariable]
                     raise Exception("no content")  # noqa: TRY002
-                if args.verbose == True:
-                    messages.append(result)
         else:
-            print("Final respons:")
+            print("Final response:")
             print(response.choices[0].message.content)
             return
     print("max iterations reached without agent sending message without tool call")
